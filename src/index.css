@@ -1,0 +1,286 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Japanese Sumire-iro / Fuji-iro wisteria purple (soft, refined, solid — no harsh SaaS violet) */
+  --color-accent: #6850a8;
+  --color-accent-hover: #563f94;
+  --color-accent-soft: #f2eefb;
+  --color-accent-border: #d5cbed;
+  --color-accent-ink: #4a357f;
+  --color-fuji: #8b81c3;
+  --color-sakura: #e892a7;
+
+  /* Machine (teal) vs Human (ochre) per Medaka architecture */
+  --color-machine: #0f766e;
+  --color-machine-soft: #f0faf8;
+  --color-machine-border: #b8e3dd;
+  --color-machine-ink: #115e59;
+
+  --color-human: #9a5b13;
+  --color-human-soft: #fcf6ec;
+  --color-human-border: #ebd2a9;
+  --color-human-ink: #7c440a;
+
+  /* Calm Japanese washi & Shirosumire-iro neutrals */
+  --color-canvas: #f7f5fb;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1edf8;
+  --color-ink: #221d33;
+  --color-ink-secondary: #534b6b;
+  --color-ink-muted: #72698c;
+  --color-line: #e4dfef;
+  --color-line-strong: #cdc5df;
+
+  /* Semantic alerts */
+  --color-danger: #b42318;
+  --color-danger-soft: #fef3f2;
+  --color-danger-border: #f4c7c3;
+  --color-warn: #a16207;
+  --color-warn-soft: #fdf8ec;
+  --color-warn-border: #ecd69f;
+  --color-ok: #15803d;
+  --color-ok-soft: #f0faf3;
+  --color-ok-border: #bae3c8;
+
+  /* Highlighter yellow strictly for verbatim quotes on document pages */
+  --color-quote-mark: #fef08a;
+  --color-quote-mark-edge: #facc15;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle calm scrollbars for independent 3-column panels */
+.medaka-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #cfc9df transparent;
+}
+.medaka-scroll::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+.medaka-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.medaka-scroll::-webkit-scrollbar-thumb {
+  background-color: #cfc9df;
+  border-radius: 9999px;
+}
+.medaka-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: #b4accb;
+}
+
+/* Realistic paper shadow strictly single-elevation for document pages */
+.paper-sheet {
+  box-shadow: 0 1px 2px rgba(29, 26, 46, 0.05), 0 6px 20px rgba(29, 26, 46, 0.06);
+}
+
+/* Highlighter mark strictly for verbatim document quotes */
+.quote-highlight {
+  background-color: var(--color-quote-mark);
+  color: var(--color-ink);
+  box-shadow: inset 0 -2px 0 var(--color-quote-mark-edge);
+  border-radius: 2px;
+  padding: 0 3px;
+}
+
+/* Hinoki / cedar Japanese wooden plaque (biển gỗ) */
+.wood-plaque {
+  background-color: #f3e2c4;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(146, 98, 48, 0.045) 0px,
+      rgba(146, 98, 48, 0.045) 2px,
+      transparent 2px,
+      transparent 16px
+    ),
+    linear-gradient(180deg, #f8ebd3 0%, #edd7b0 55%, #e6cb9c 100%);
+  border: 1.5px solid #9d7143;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 245, 0.78),
+    inset 0 -2px 0 rgba(122, 82, 41, 0.16),
+    0 2px 6px rgba(58, 36, 19, 0.09);
+  color: #3a2413;
+}
+
+.wood-nail {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, #e3c18c 0%, #8c6239 65%, #5c3d22 100%);
+  box-shadow: 0 0.5px 0 rgba(255, 255, 255, 0.6);
+  display: inline-block;
+}
+
+/* Soft calm washi paper tint for main canvas */
+.medaka-pond-bg {
+  background-color: var(--color-canvas);
+  background-image: radial-gradient(rgba(139, 129, 195, 0.11) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Subtle editorial motion for landing page stamps & bubbles */
+@keyframes medaka-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes medaka-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.medaka-spin-slow {
+  animation: medaka-spin-slow 26s linear infinite;
+}
+
+.medaka-float {
+  animation: medaka-float 5.5s ease-in-out infinite;
+}
+
+.medaka-float-delayed {
+  animation: medaka-float 7s ease-in-out 1.4s infinite;
+}
+
+.medaka-vertical-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+@keyframes medaka-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.medaka-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: medaka-marquee 32s linear infinite;
+}
+
+.medaka-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes medaka-marquee-reverse {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.medaka-marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  animation: medaka-marquee-reverse 42s linear infinite;
+}
+
+.medaka-marquee-track-reverse:hover {
+  animation-play-state: paused;
+}
+
+@keyframes medaka-swim-across {
+  0% {
+    transform: translateX(-140px) translateY(0px);
+  }
+  25% {
+    transform: translateX(25vw) translateY(-10px);
+  }
+  50% {
+    transform: translateX(52vw) translateY(8px);
+  }
+  75% {
+    transform: translateX(78vw) translateY(-6px);
+  }
+  100% {
+    transform: translateX(112vw) translateY(2px);
+  }
+}
+
+.medaka-swim-across {
+  animation: medaka-swim-across 26s linear infinite;
+}
+
+.medaka-swim-across-slow {
+  animation: medaka-swim-across 36s linear -12s infinite;
+}
+
+@keyframes medaka-tentacle-sway {
+  0%,
+  100% {
+    transform: translateX(0px) skewX(0deg);
+  }
+  50% {
+    transform: translateX(1.2px) skewX(-3.2deg);
+  }
+}
+
+.medaka-tentacle-sway {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: medaka-tentacle-sway 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .medaka-spin-slow,
+  .medaka-float,
+  .medaka-float-delayed,
+  .medaka-marquee-track,
+  .medaka-marquee-track-reverse,
+  .medaka-swim-across,
+  .medaka-swim-across-slow,
+  .medaka-tentacle-sway {
+    animation: none;
+  }
+}

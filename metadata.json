@@ -1,0 +1,6 @@
+{
+  "name": "Medaka",
+  "description": "Phần mềm hỗ trợ ban tổ chức kiểm hồ sơ cuộc thi và quỹ tài trợ — màn hình Việc cần làm và Xem lỗi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
